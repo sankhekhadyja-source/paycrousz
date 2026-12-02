@@ -37,7 +37,7 @@ if ($name === '' || $phone === '' || $studentCardNumber === '' ||
 $apiKey = getenv('PAYTECH_API_KEY');
 $apiSecret = getenv('PAYTECH_API_SECRET');
 $environment = getenv('PAYTECH_ENV') ?: 'prod';
-$publicUrl = rtrim((string) getenv('PAYTECH_PUBLIC_URL'), '/');
+$publicUrl = rtrim((string) (getenv('PAYTECH_PUBLIC_URL') ?: getenv('RENDER_EXTERNAL_URL')), '/');
 $publicUrlParts = parse_url($publicUrl);
 
 if (!$apiKey || !$apiSecret || !in_array($environment, ['test', 'prod'], true) ||

@@ -3,7 +3,7 @@ const http = require("http");
 const { db } = require("./database");
 
 const host = process.env.API_HOST || "127.0.0.1";
-const port = Number(process.env.API_PORT || 3000);
+const port = Number(process.env.PORT || process.env.API_PORT || 3000);
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error("API_PORT doit être un port valide.");
