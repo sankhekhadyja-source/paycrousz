@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Pau PayCROUSZ : achetez vos tickets de repas en ligne à l'Université Assane SECK de Ziguinchor.">
+
+    <title>PayCROUSZ</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+
+    <a href="#accueil" class="logo">
+        Pay <span>CROUSZ.</span>
+    </a>
+
+    <nav class="navigation">
+        <a href="#accueil">Vos besoins</a>
+        <a href="#produits">Nos services</a>
+    </nav>
+
+    <button class="cart-button" id="openCart">
+        🎫 Mes services
+        <span id="cartCount">0</span>
+    </button>
+
+</header>
+
+<main>
+
+    <!-- PAGE D'ACCUEIL -->
+    <section class="hero" id="accueil">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                UNIVERSITÉ ASSANE SECK DE ZIGUINCHOR
+            </span>
+
+            <h1>
+                Tes services CROUSZ,
+                <span>en quelques clics !</span>
+            </h1>
+
+            <p>
+                en quelques clis, faites vos services CROUSZ fiable
+                facile et rapide depuis ton téléphone
+                ou ton ordinateur.
+            </p>
+
+        <h2>Nos Tickets Disponibles</h2>
+        <div class="tickets-container">
+
+            <div class="ticket">
+                <div class="ticket-header petit-dej">☕ Petit-Déjeuner</div>
+                <img
+                    class="ticket-photo"
+                    src="petit-dejeuner-ticket.jpg"
+                    alt="Ticket CROUSZ petit-déjeuner de 50 FCFA"
+                >
+                <div class="ticket-body">
+                    <h3>Ticket Petit-Déj</h3>
+                    <p class="prix">50 FCFA</p>
+                    <label>Quantité :</label>
+                    <input type="number" id="qte-petitdej" value="0" min="0">
+                    <button onclick="CartAddTo('Petit-Déjeuner', 50, 'qte-petitdej')">Ajouter au panier</button>
+                </div>
+            </div>
+
+            <div class="ticket">
+                <div class="ticket-header dej">🍛 Déjeuner/ Diner</div>
+                <img
+                    class="ticket-photo"
+                    src="dejeuner-ticket.jpg"
+                    alt="Ticket CROUSZ déjeuner et dîner de 100 FCFA"
+                >
+                <div class="ticket-body">
+                    <h3>Ticket Déjeuner/ Diner</h3>
+                    <p class="prix">100 FCFA</p>
+                    <label>Quantité :</label>
+                    <input type="number" id="qte-dej" value="0" min="0">
+                    <button onclick="CartAddTo('Déjeuner', 100, 'qte-dej')">Ajouter au panier</button>
+                </div>
+            </div>
+
+            <div class="ticket">
+                <div class="ticket-header diner"> Ticket médical</div>
+                <div class="ticket-body">
+                    <h3>Ticket médical</h3>
+                    <p class="prix">50 FCFA</p>
+                    <label>Quantité :</label>
+                    <input type="number" id="qte-qte-medical" value="0" min="0">
+                    <button onclick="CartAddTo('Ticket médical', 50, 'qte-qte-medical')">Ajouter au panier</button>
+                </div>
+                
+            </div>
+        
+                    <p>
+                               PAYEZ VOTRE CODIFICATION SANS VOUS VOUS DEPLACER
+                    </p>
+        </div>
+             <section class="panier">
+            <h2>🛒Logement universitaire</h2>
+            <p class="prix">3000 FCFA</p>
+            <label>Quantité :</label>
+             <input type="number" id="qte-logement" value="0" min="0">
+                    <button onclick="CartAddTo('Ticket 🛒LOGEMENT', 3000, 'qte-logement')">Ajouter au panier</button>
+        </div>
+
+    </section>
+
+
+    <!-- LISTE DES REPAS -->
+    <section class="products-section" id="produits">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="subtitle">
+                    RESTAURATION UNIVERSITAIRE
+                </span>
+
+                <h2>Nos repas disponibles</h2>
+
+                <p>
+                    Choisis ton repas et prépare ton ticket numérique.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECHERCHE -->
+        <div class="search-container">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="service de paiement CROUSZ"
+                aria-label="Rechercher un repas"
+            >
+
+        </div>
+
+
+        <!-- LES REPAS SERONT AFFICHÉS ICI -->
+        <div class="product-grid" id="productGrid"></div>
+
+    </section>
+
+
+    <!-- INFORMATIONS -->
+    <section class="about-section" id="apropos">
+
+        <h2>Pourquoi utiliser PayCROUSZ ?</h2>
+
+        <p>
+            Une solution simple pour acheter et utiliser
+            tes tickets de restaurant universitaire.
+        </p>
+
+        <div class="benefits">
+
+            <div>
+                🎫
+                <strong>Ticket numérique</strong>
+                <br>
+                Un QR code pour chaque ticket confirmé.
+            </div>
+
+            <div>
+                💳
+                <strong>Paiement sécurisé</strong>
+                <br>
+                Plusieurs moyens de paiement prévus.
+            </div>
+
+            <div>
+                📱
+                <strong>Contrôle rapide</strong>
+                <br>
+                Présente ton QR code au restaurant.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- PANIER / MES TICKETS -->
+<div class="overlay" id="overlay"></div>
+
+<aside
+    class="cart-panel"
+    id="cartPanel"
+    aria-label="Mes tickets"
+    aria-hidden="true"
+>
+
+    <div class="cart-header">
+
+        <h2>mon panier 🎫</h2>
+
+        <button
+            id="closeCart"
+            class="close-button"
+            aria-label="Fermer"
+        >
+            ✕
+        </button>
+
+    </div>
+
+
+    <div id="cartItems" class="cart-items"></div>
+
+
+    <div class="cart-footer">
+
+        <div class="total-line">
+
+            <strong>Total :</strong>
+
+            <strong id="cartTotal">0 FCFA</strong>
+
+        </div>
+
+        <h3>Informations</h3>
+            <input type="text" id="nom" placeholder="Votre nom complet">
+            <input type="tel" id="telephone" placeholder="Votre numéro (ex: 77 777 77 77)">
+            <label for="carteEtudiante">Numéro de carte étudiante :</label>
+            <input
+                type="text"
+                id="carteEtudiante"
+                name="carteEtudiante"
+                placeholder="Votre numéro de carte étudiante"
+                autocomplete="off"
+                required
+            >
+            
+            <label for="moyenMobile">Paiement mobile :</label>
+            <select id="moyenMobile" required>
+                <option value="">Choisir un moyen de paiement mobile</option>
+                <option value="wave">Wave</option>
+                <option value="orange_money">Orange Money</option>
+                <option value="free_money">Free Money</option>
+            </select>
+
+            <button type="button" id="checkoutButton">Payer maintenant</button>
+            <p id="confirmation"></p>
+        </section>
+    </main>
+
+
+        <p class="small-note">
+MERCI DE VALIDER
+        </p>
+
+    </div>
+
+</aside>
+
+
+<!-- PIED DE PAGE -->
+<footer>
+
+    <p>
+        © 2026 PayCROUSZ -
+        Université Assane SECK de Ziguinchor.
+        Tous droits réservés.
+    </p>
+
+</footer>
+</body>
+</html>
