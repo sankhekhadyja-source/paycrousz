@@ -1,8 +1,11 @@
 <?php
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+require_once __DIR__ . '/config.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
+    header('Allow: POST');
     echo json_encode(['error' => 'Méthode non autorisée']);
     exit;
 }
@@ -34,19 +37,34 @@ if ($name === '' || $phone === '' || $studentCardNumber === '' ||
     exit;
 }
 
-$apiKey = getenv('PAYTECH_API_KEY');
-$apiSecret = getenv('PAYTECH_API_SECRET');
-$environment = getenv('PAYTECH_ENV') ?: 'prod';
-$publicUrl = rtrim((string) (getenv('PAYTECH_PUBLIC_URL') ?: getenv('RENDER_EXTERNAL_URL')), '/');
+$apiKey = paytechConfig('PAYTECH_API_KEY');
+$apiSecret = paytechConfig('PAYTECH_API_SECRET');
+$environment = paytechConfig('PAYTECH_ENV') ?: 'prod';
+$publicUrl = rtrim(paytechConfig('PAYTECH_PUBLIC_URL') ?: (getenv('RENDER_EXTERNAL_URL') ?: ''), '/');
 $publicUrlParts = parse_url($publicUrl);
 
-if (!$apiKey || !$apiSecret || !in_array($environment, ['test', 'prod'], true) ||
-    !$publicUrlParts || ($publicUrlParts['scheme'] ?? '') !== 'https' ||
+$configurationErrors = [];
+if (!$apiKey) {
+    $configurationErrors[] = 'PAYTECH_API_KEY';
+}
+if (!$apiSecret) {
+    $configurationErrors[] = 'PAYTECH_API_SECRET';
+}
+if (!in_array($environment, ['test', 'prod'], true)) {
+    $configurationErrors[] = 'PAYTECH_ENV doit valoir test ou prod';
+}
+if (!$publicUrlParts || ($publicUrlParts['scheme'] ?? '') !== 'https' ||
     empty($publicUrlParts['host']) || isset($publicUrlParts['query']) ||
     isset($publicUrlParts['fragment']) || isset($publicUrlParts['user']) ||
     isset($publicUrlParts['pass'])) {
+    $configurationErrors[] = 'PAYTECH_PUBLIC_URL doit être une URL publique HTTPS';
+}
+
+if ($configurationErrors) {
     http_response_code(503);
-    echo json_encode(['error' => 'Configuration PayTech incomplète']);
+    echo json_encode([
+        'error' => 'Configuration PayTech à compléter : ' . implode(', ', $configurationErrors)
+    ]);
     exit;
 }
 

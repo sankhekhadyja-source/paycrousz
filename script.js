@@ -459,9 +459,14 @@ async function payer() {
   confirmation.textContent = "";
 
   try {
-    const response = await fetch("backend/pay.php", {
+    const response = await fetch(new URL("backend/pay.php", window.location.href), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      credentials: "same-origin",
+      cache: "no-store",
       body: JSON.stringify({
         commande: codeCommande,
         items: cart.map(item => ({
@@ -473,16 +478,26 @@ async function payer() {
       })
     });
 
-    const data = await response.json();
+    const responseBody = await response.text();
+    let data;
+    try {
+      data = JSON.parse(responseBody);
+    } catch {
+      throw new Error(`Le serveur a renvoyé une réponse invalide (HTTP ${response.status}).`);
+    }
+
     const paymentUrl = data.payment_url || data.url || data.checkout_url;
 
     if (!response.ok || !paymentUrl) {
-      throw new Error(data.error || "Réponse de paiement invalide.");
+      throw new Error(data.error || `La demande a échoué (HTTP ${response.status}).`);
     }
 
     window.location.href = paymentUrl;
   } catch (error) {
-    confirmation.textContent = "Erreur de paiement : " + error.message;
+    const message = error instanceof TypeError
+      ? "Serveur de paiement inaccessible. Vérifie que le site est ouvert via WAMP/Apache et réessaie."
+      : error.message;
+    confirmation.textContent = "Erreur de paiement : " + message;
     checkoutButton.disabled = false;
     checkoutButton.textContent = "Payer maintenant";
   }

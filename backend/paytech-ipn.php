@@ -1,5 +1,6 @@
 <?php
 header('Content-Type: text/plain; charset=utf-8');
+require_once __DIR__ . '/config.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -7,8 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$apiKey = getenv('PAYTECH_API_KEY');
-$apiSecret = getenv('PAYTECH_API_SECRET');
+$apiKey = paytechConfig('PAYTECH_API_KEY');
+$apiSecret = paytechConfig('PAYTECH_API_SECRET');
 if (!$apiKey || !$apiSecret) {
     http_response_code(503);
     echo 'PayTech is not configured';
